@@ -18,21 +18,22 @@ const navItems: NavItem[] = [
   {
     label: "Masters", icon: <Package size={18} />,
     children: [
+      { label: "Team", path: "/masters/team" },
       { label: "Sellers", path: "/masters/sellers" },
       { label: "Buyers", path: "/masters/buyers" },
       { label: "Commodities", path: "/masters/commodities" },
-      { label: "Brokers", path: "/masters/brokers" },
+      { label: "Co Brokers", path: "/masters/co-brokers" },
     ],
   },
   { label: "Orders", path: "/orders", icon: <ShoppingCart size={18} /> },
-  { label: "Loading Entry", path: "/loading", icon: <Truck size={18} /> },
-  { label: "Payments", path: "/payments", icon: <CreditCard size={18} /> },
-  { label: "Commission", path: "/commission", icon: <Receipt size={18} /> },
+  // { label: "Loading Entry", path: "/loading", icon: <Truck size={18} /> },
+  // { label: "Payments", path: "/payments", icon: <CreditCard size={18} /> },
+  // { label: "Commission", path: "/commission", icon: <Receipt size={18} /> },
   { label: "Reports", path: "/reports", icon: <BarChart3 size={18} /> },
 ];
 
 const bottomItems: NavItem[] = [
-  { label: "User Management", path: "/users", icon: <UserCog size={18} /> },
+  // { label: "User Management", path: "/users", icon: <UserCog size={18} /> },
   { label: "Settings", path: "/settings", icon: <Settings size={18} /> },
 ];
 
@@ -72,9 +73,8 @@ export function AppSidebar() {
                   key={child.path}
                   to={child.path}
                   onClick={() => setMobileOpen(false)}
-                  className={`sidebar-link text-[13px] ${
-                    isActive(child.path) ? "sidebar-link-active" : "sidebar-link-inactive"
-                  }`}
+                  className={`sidebar-link text-[13px] ${isActive(child.path) ? "sidebar-link-active" : "sidebar-link-inactive"
+                    }`}
                 >
                   {child.label}
                 </NavLink>
@@ -107,7 +107,7 @@ export function AppSidebar() {
           </div>
           <div>
             <h1 className="font-display text-sm font-bold text-[hsl(var(--primary-foreground))]">
-              TradeFlow
+              Next Hikes
             </h1>
             <p className="text-[10px] text-[hsl(var(--sidebar-muted))]">Commodity Management</p>
           </div>
@@ -152,9 +152,8 @@ export function AppSidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-40 w-[260px] bg-[hsl(var(--sidebar-bg))] flex flex-col border-r border-[hsl(var(--sidebar-border))] transition-transform lg:translate-x-0 ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed lg:static inset-y-0 left-0 z-40 w-[260px] bg-[hsl(var(--sidebar-bg))] flex flex-col border-r border-[hsl(var(--sidebar-border))] transition-transform lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
       >
         {sidebarContent}
       </aside>

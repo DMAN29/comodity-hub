@@ -1,31 +1,113 @@
-import { DataTable } from "@/components/ui/data-table";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+// src/pages/masters/CoBrokersPage.tsx
 
-const data = [
-  { code: "BRK-001", name: "Sharma & Associates", contact: "9123456789", type: "Broker" },
-  { code: "BRK-002", name: "Patel Brokerage", contact: "9123456790", type: "Broker" },
-  { code: "SBR-001", name: "Deepak Traders", contact: "9123456791", type: "Sub-Broker" },
-];
+import { useState } from "react";
+import { Search, Download, Upload } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+import MasterCrudPage from "../../components/shared/MasterCrudPage";
+import coBrokersService from "../../services/co-brokers";
 
 const columns = [
-  { key: "code", header: "Code", className: "font-medium text-primary" },
-  { key: "name", header: "Name", className: "font-medium" },
-  { key: "contact", header: "Contact" },
-  { key: "type", header: "Type" },
+  {
+    key: "sr",
+    header: "S.No",
+    render: (_row: any, index: number) => index + 1,
+  },
+  {
+    key: "_id",
+    header: "Code",
+    render: (row: any) => row._id || "-",
+  },
+  { key: "name", header: "Name" },
+  { key: "email", header: "Email" },
+  { key: "phone", header: "Phone" },
+  { key: "address", header: "Address" },
 ];
 
-export default function BrokersPage() {
+const formFields: {
+  name: string;
+  label: string;
+  placeholder: string;
+  type?: "text" | "number" | "textarea";
+}[] = [
+    {
+      name: "name",
+      label: "Name",
+      placeholder: "Enter co broker name",
+    },
+    {
+      name: "email",
+      label: "Email",
+      placeholder: "Enter email",
+    },
+    {
+      name: "phone",
+      label: "Phone",
+      placeholder: "Enter phone",
+    },
+    {
+      name: "password",
+      label: "Password",
+      placeholder: "Enter password",
+    },
+    {
+      name: "address",
+      label: "Address",
+      placeholder: "Enter address",
+      type: "textarea",
+    },
+  ];
+
+export default function CoBrokersPage() {
+  const [search, setSearch] = useState("");
+
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title font-display">Brokers</h1>
-          <p className="page-description">Manage broker and sub-broker records</p>
-        </div>
-        <Button><Plus size={16} /> Add Broker</Button>
+      {/* <div>
+        <h1 className="text-3xl font-bold tracking-tight">
+          Co Brokers
+        </h1>
+
+        <p className="text-sm text-muted-foreground">
+          Manage brokers who work with us
+        </p>
       </div>
-      <DataTable columns={columns} data={data} />
+
+      <div className="flex gap-3 flex-wrap">
+        <div className="relative w-full max-w-sm">
+          <Search
+            size={16}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            placeholder="Search co brokers..."
+            className="pl-9"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <Button variant="outline" size="sm">
+          <Download size={14} className="mr-2" />
+          Export
+        </Button>
+
+        <Button variant="outline" size="sm">
+          <Upload size={14} className="mr-2" />
+          Import
+        </Button>
+      </div> */}
+
+      <MasterCrudPage
+        title="Co Brokers"
+        service={coBrokersService}
+        columns={columns}
+        formFields={formFields}
+        search={search}
+        addButtonText="Add Co Broker"
+      />
     </div>
   );
 }

@@ -1,0 +1,33 @@
+const stocks = [
+    { id: 1, name: "SAMBHA STEAM", hsn: "10063099", gst: "18%" },
+    { id: 2, name: "STEAM RESORT", hsn: "10063099", gst: "18%" },
+    { id: 3, name: "SONAM STEAM", hsn: "10063099", gst: "18%" },
+    { id: 4, name: "SAMBHA SELLA", hsn: "10063019", gst: "18%" },
+    { id: 5, name: "KATARNI STEAM", hsn: "10063099", gst: "18%" },
+    { id: 6, name: "KATARNI SELLA", hsn: "10063019", gst: "18%" },
+    { id: 7, name: "RAW RICE SORTEX 5%", hsn: "10063099", gst: "18%" },
+    { id: 8, name: "STEAM BROKEN", hsn: "10064000", gst: "18%" },
+    { id: 9, name: "SWARNA STEAM", hsn: "10063099", gst: "18%" },
+    { id: 10, name: "SAMBHA MANSURI", hsn: "10063099", gst: "18%" },
+    { id: 12, name: "PADDY", hsn: "10061010", gst: "18%" },
+    { id: 13, name: "STEAM REJECTION", hsn: "10063099", gst: "18%" },
+    { id: 14, name: "IR RAW 5%", hsn: "10063099", gst: "18%" },
+    { id: 15, name: "SHARBATI SELLA", hsn: "10063019", gst: "18%" },
+    { id: 17, name: "RAW RICE", hsn: "10063099", gst: "18%" },
+    { id: 18, name: "RAW RICE 5% BROKEN", hsn: "10063099", gst: "18%" },
+    { id: 19, name: "100% BROKEN RAW (SORTEX)", hsn: "10064000", gst: "18%" },
+    { id: 20, name: "PARMAL 5% SILKY SORTEX", hsn: "10063099", gst: "18%" },
+    { id: 21, name: "KATANI STEAM RESORT", hsn: "10063099", gst: "18%" },
+    { id: 22, name: "SONA MANSURI", hsn: "10063099", gst: "18%" },
+    { id: 23, name: "MAKKA", hsn: "10059000", gst: "18%" },
+    { id: 24, name: "MANSURI SELLA", hsn: "10063019", gst: "18%" },
+    { id: 25, name: "RAW SWARNA 10% SILKY SORTEXED", hsn: "10063099", gst: "18%" },
+    { id: 26, name: "PARMAL RAW RICE 5%", hsn: "10063099", gst: "18%" },
+    { id: 27, name: "SORTEXED BOILED BROKEN", hsn: "10064000", gst: "18%" },
+    { id: 28, name: "SELLA BROKEN SORTEXED", hsn: "10064000", gst: "18%" },
+    { id: 29, name: "RAW BROKEN SORTEXED", hsn: "10064000", gst: "18%" },
+    { id: 16, name: "SWARNA RAW 5% SILKY SORTEXED", hsn: "10063099", gst: "18%" },
+    { id: 30, name: "IR25% SILKY SORTEXED 6MM", hsn: "10063099", gst: "18%" }
+];
+
+export default stocks;

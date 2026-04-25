@@ -1,44 +1,122 @@
 import { useState } from "react";
-import { DataTable } from "@/components/ui/data-table";
+import {
+  Search,
+  Download,
+  Upload,
+} from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, Search } from "lucide-react";
 
-const data = [
-  { code: "ITM-001", name: "Wheat", hsn: "1001", type: "Food Grain", packing: "Bags (50kg)" },
-  { code: "ITM-002", name: "Rice (Basmati)", hsn: "1006", type: "Food Grain", packing: "Bags (25kg)" },
-  { code: "ITM-003", name: "Sugar", hsn: "1701", type: "Sweetener", packing: "Bags (50kg)" },
-  { code: "ITM-004", name: "Toor Daal", hsn: "0713", type: "Pulse", packing: "Bags (50kg)" },
-  { code: "ITM-005", name: "Maize", hsn: "1005", type: "Food Grain", packing: "Loose" },
-  { code: "ITM-006", name: "Soybean", hsn: "1201", type: "Oilseed", packing: "Bags (50kg)" },
-];
+import MasterCrudPage from "../../components/shared/MasterCrudPage";
+import commoditiesService from "../../services/commodities";
 
 const columns = [
-  { key: "code", header: "Item Code", className: "font-medium text-primary" },
-  { key: "name", header: "Commodity Name", className: "font-medium" },
-  { key: "hsn", header: "HSN Code", className: "font-mono text-xs" },
-  { key: "type", header: "Type" },
-  { key: "packing", header: "Packing" },
+  {
+    key: "sr",
+    header: "S.No",
+    render: (_row: any, index: number) => index + 1,
+  },
+  {
+    key: "_id",
+    header: "Code",
+    render: (row: any) => row._id || "-",
+  },
+  {
+    key: "name",
+    header: "Commodity Name",
+  },
+  {
+    key: "hsn",
+    header: "HSN",
+  },
+  {
+    key: "gst",
+    header: "GST %",
+  },
 ];
+
+const formFields: {
+  name: string;
+  label: string;
+  placeholder: string;
+  type?: "text" | "number" | "textarea";
+}[] = [
+    {
+      name: "name",
+      label: "Commodity Name",
+      placeholder: "Enter commodity name",
+    },
+    {
+      name: "hsn",
+      label: "HSN",
+      placeholder: "Enter HSN code",
+    },
+    {
+      name: "gst",
+      label: "GST",
+      placeholder: "Enter GST %",
+      type: "number",
+    },
+  ];
 
 export default function CommoditiesPage() {
   const [search, setSearch] = useState("");
-  const filtered = data.filter(d => d.name.toLowerCase().includes(search.toLowerCase()));
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="page-header">
+      {/* Header */}
+      {/* <div className="flex items-center justify-between">
         <div>
-          <h1 className="page-title font-display">Commodities</h1>
-          <p className="page-description">Manage commodity and item master data</p>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Commodities
+          </h1>
+
+          <p className="text-sm text-muted-foreground">
+            Manage commodity master data and tax details
+          </p>
         </div>
-        <Button><Plus size={16} /> Add Commodity</Button>
-      </div>
-      <div className="relative max-w-sm">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-        <Input placeholder="Search commodities..." className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
-      </div>
-      <DataTable columns={columns} data={filtered} />
+      </div> */}
+
+      {/* Search + Actions */}
+      {/* <div className="flex flex-wrap items-center gap-3">
+        <div className="relative w-full max-w-sm">
+          <Search
+            size={16}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+          />
+
+          <Input
+            placeholder="Search commodities..."
+            className="pl-9"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <Button variant="outline" size="sm">
+          <Download size={14} className="mr-2" />
+          Export
+        </Button>
+
+        <Button variant="outline" size="sm">
+          <Upload size={14} className="mr-2" />
+          Import
+        </Button>
+      </div> */}
+
+      <MasterCrudPage
+        title="Commodities"
+        service={commoditiesService}
+        columns={columns}
+        formFields={formFields}
+        search={search}
+        addButtonText="Add Commodity"
+      />
+
+      <p className="text-xs text-muted-foreground">
+        Commodity master management panel
+      </p>
     </div>
   );
 }

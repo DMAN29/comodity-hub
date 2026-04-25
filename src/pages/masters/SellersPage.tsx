@@ -1,56 +1,147 @@
 import { useState } from "react";
-import { DataTable } from "@/components/ui/data-table";
+import {
+  Plus,
+  Search,
+  Download,
+  Upload,
+} from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, Search, Download, Upload } from "lucide-react";
-import { StatusBadge } from "@/components/ui/status-badge";
 
-const sellersData = [
-  { code: "SEL-0001", name: "Agro Traders Pvt Ltd", contact: "Rajesh Kumar", phone: "9876543210", gst: "27AABCA1234B1Z5", city: "Mumbai", status: "confirmed" as const },
-  { code: "SEL-0002", name: "Green Harvest Ltd", contact: "Suresh Patel", phone: "9876543211", gst: "24BBHPG5678C2Z3", city: "Ahmedabad", status: "confirmed" as const },
-  { code: "SEL-0003", name: "Sugar Mill Co", contact: "Vikram Singh", phone: "9876543212", gst: "09CCDSM9012D3Z1", city: "Lucknow", status: "confirmed" as const },
-  { code: "SEL-0004", name: "Pulse Exports Intl", contact: "Anand Sharma", phone: "9876543213", gst: "23DDEPS3456E4Z9", city: "Indore", status: "confirmed" as const },
-  { code: "SEL-0005", name: "Grain Valley Corp", contact: "Manoj Gupta", phone: "9876543214", gst: "06EEGVC7890F5Z7", city: "Jaipur", status: "pending" as const },
-];
+import MasterCrudPage from "../../components/shared/MasterCrudPage";
+import sellersService from "../../services/sellers";
 
 const columns = [
-  { key: "code", header: "Code", className: "font-medium text-primary" },
-  { key: "name", header: "Company Name", className: "font-medium" },
-  { key: "contact", header: "Contact Person" },
-  { key: "phone", header: "Phone" },
-  { key: "gst", header: "GSTIN", className: "font-mono text-xs" },
-  { key: "city", header: "City" },
-  { key: "status", header: "Status", render: (row: any) => <StatusBadge status={row.status} /> },
+  {
+    key: "sr",
+    header: "S.No",
+    render: (_row: any, index: number) => index + 1,
+  },
+  {
+    key: "_id",
+    header: "Code",
+    render: (row: any) => row._id || "-",
+  },
+  {
+    key: "name",
+    header: "Seller Name",
+  },
+  {
+    key: "phone",
+    header: "Phone",
+  },
+  {
+    key: "gst",
+    header: "GSTIN",
+  },
+  {
+    key: "pan",
+    header: "PAN",
+  },
+  {
+    key: "email",
+    header: "Email",
+  },
 ];
+
+const formFields: {
+  name: string;
+  label: string;
+  placeholder: string;
+  type?: "text" | "number" | "textarea";
+}[] = [
+    {
+      name: "name",
+      label: "Name",
+      placeholder: "Enter seller name",
+    },
+    {
+      name: "address",
+      label: "Address",
+      placeholder: "Enter seller address",
+      type: "textarea",
+    },
+    {
+      name: "phone",
+      label: "Phone",
+      placeholder: "Enter phone",
+    },
+    {
+      name: "gst",
+      label: "GST",
+      placeholder: "Enter GST",
+    },
+    {
+      name: "pan",
+      label: "PAN",
+      placeholder: "Enter PAN",
+    },
+    {
+      name: "email",
+      label: "Email",
+      placeholder: "Enter email",
+    },
+  ];
 
 export default function SellersPage() {
   const [search, setSearch] = useState("");
-  const filtered = sellersData.filter(s =>
-    s.name.toLowerCase().includes(search.toLowerCase()) || s.code.toLowerCase().includes(search.toLowerCase())
-  );
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="page-header">
+      {/* Header */}
+      {/* <div className="flex items-center justify-between">
         <div>
-          <h1 className="page-title font-display">Sellers</h1>
-          <p className="page-description">Manage seller master data and ledger accounts</p>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Sellers
+          </h1>
+
+          <p className="text-sm text-muted-foreground">
+            Manage seller master data and ledger accounts
+          </p>
         </div>
-        <Button><Plus size={16} /> Add Seller</Button>
-      </div>
+      </div> */}
 
-      <div className="flex items-center gap-3">
-        <div className="relative flex-1 max-w-sm">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <Input placeholder="Search sellers..." className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
-        </div>
-        <Button variant="outline" size="sm"><Download size={14} /> Export</Button>
-        <Button variant="outline" size="sm"><Upload size={14} /> Import</Button>
-      </div>
+      {/* Search + Actions */}
+      {/* <div className="flex flex-wrap items-center gap-3">
+        <div className="relative w-full max-w-sm">
+          <Search
+            size={16}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+          />
 
-      <DataTable columns={columns} data={filtered} />
+          <Input
+            placeholder="Search sellers..."
+            className="pl-9"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div> */}
 
-      <p className="text-xs text-muted-foreground">Showing {filtered.length} of {sellersData.length} sellers</p>
-    </div>
+      {/* <Button variant="outline" size="sm">
+        <Download size={14} className="mr-2" />
+        Export
+      </Button>
+
+      <Button variant="outline" size="sm">
+        <Upload size={14} className="mr-2" />
+        Import
+      </Button>
+    </div> */}
+
+      {/* Table + Add Button inside component */}
+      <MasterCrudPage
+        title="Sellers"
+        service={sellersService}
+        columns={columns}
+        formFields={formFields}
+        search={search}
+        addButtonText="Add Seller"
+      />
+
+      <p className="text-xs text-muted-foreground">
+        Seller master management panel
+      </p>
+    </div >
   );
 }

@@ -1,55 +1,145 @@
 import { useState } from "react";
-import { DataTable } from "@/components/ui/data-table";
+import {
+  Search,
+  Download,
+  Upload,
+} from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, Search, Download, Upload } from "lucide-react";
-import { StatusBadge } from "@/components/ui/status-badge";
 
-const buyersData = [
-  { code: "BUY-0001", name: "Fresh Foods Corp", contact: "Amit Verma", phone: "9988776655", gst: "27AAFFC1111A1Z5", city: "Pune", status: "confirmed" as const },
-  { code: "BUY-0002", name: "Metro Wholesale Ltd", contact: "Priya Desai", phone: "9988776656", gst: "24BBMWL2222B2Z3", city: "Surat", status: "confirmed" as const },
-  { code: "BUY-0003", name: "Retail Chain India", contact: "Karan Mehta", phone: "9988776657", gst: "09CCRCI3333C3Z1", city: "Delhi", status: "confirmed" as const },
-  { code: "BUY-0004", name: "Daal King Foods", contact: "Rohit Jain", phone: "9988776658", gst: "23DDDKF4444D4Z9", city: "Bhopal", status: "confirmed" as const },
-  { code: "BUY-0005", name: "South Spice Traders", contact: "Ramesh Iyer", phone: "9988776659", gst: "32EESST5555E5Z7", city: "Chennai", status: "pending" as const },
-];
+import MasterCrudPage from "../../components/shared/MasterCrudPage";
+import buyersService from "../../services/buyers";
 
 const columns = [
-  { key: "code", header: "Code", className: "font-medium text-primary" },
-  { key: "name", header: "Company Name", className: "font-medium" },
-  { key: "contact", header: "Contact Person" },
-  { key: "phone", header: "Phone" },
-  { key: "gst", header: "GSTIN", className: "font-mono text-xs" },
-  { key: "city", header: "City" },
-  { key: "status", header: "Status", render: (row: any) => <StatusBadge status={row.status} /> },
+  {
+    key: "sr",
+    header: "S.No",
+    render: (_row: any, index: number) => index + 1,
+  },
+  {
+    key: "_id",
+    header: "Code",
+    render: (row: any) => row._id || "-",
+  },
+  {
+    key: "name",
+    header: "Buyer Name",
+  },
+  {
+    key: "phone",
+    header: "Phone",
+  },
+  {
+    key: "gst",
+    header: "GSTIN",
+  },
+  {
+    key: "pan",
+    header: "PAN",
+  },
+  {
+    key: "email",
+    header: "Email",
+  },
 ];
+
+const formFields: {
+  name: string;
+  label: string;
+  placeholder: string;
+  type?: "text" | "number" | "textarea";
+}[] = [
+    {
+      name: "name",
+      label: "Name",
+      placeholder: "Enter buyer name",
+    },
+    {
+      name: "address",
+      label: "Address",
+      placeholder: "Enter buyer address",
+      type: "textarea",
+    },
+    {
+      name: "phone",
+      label: "Phone",
+      placeholder: "Enter phone",
+    },
+    {
+      name: "gst",
+      label: "GST",
+      placeholder: "Enter GST",
+    },
+    {
+      name: "pan",
+      label: "PAN",
+      placeholder: "Enter PAN",
+    },
+    {
+      name: "email",
+      label: "Email",
+      placeholder: "Enter email",
+    },
+  ];
 
 export default function BuyersPage() {
   const [search, setSearch] = useState("");
-  const filtered = buyersData.filter(b =>
-    b.name.toLowerCase().includes(search.toLowerCase()) || b.code.toLowerCase().includes(search.toLowerCase())
-  );
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="page-header">
+      {/* Header */}
+      {/* <div className="flex items-center justify-between">
         <div>
-          <h1 className="page-title font-display">Buyers</h1>
-          <p className="page-description">Manage buyer master data and ledger accounts</p>
-        </div>
-        <Button><Plus size={16} /> Add Buyer</Button>
-      </div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Buyers
+          </h1>
 
-      <div className="flex items-center gap-3">
-        <div className="relative flex-1 max-w-sm">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <Input placeholder="Search buyers..." className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <p className="text-sm text-muted-foreground">
+            Manage buyer master data and ledger accounts
+          </p>
         </div>
-        <Button variant="outline" size="sm"><Download size={14} /> Export</Button>
-        <Button variant="outline" size="sm"><Upload size={14} /> Import</Button>
-      </div>
+      </div> */}
 
-      <DataTable columns={columns} data={filtered} />
-      <p className="text-xs text-muted-foreground">Showing {filtered.length} of {buyersData.length} buyers</p>
+      {/* Search + Actions */}
+      {/* <div className="flex flex-wrap items-center gap-3">
+        <div className="relative w-full max-w-sm">
+          <Search
+            size={16}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+          />
+
+          <Input
+            placeholder="Search buyers..."
+            className="pl-9"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <Button variant="outline" size="sm">
+          <Download size={14} className="mr-2" />
+          Export
+        </Button>
+
+        <Button variant="outline" size="sm">
+          <Upload size={14} className="mr-2" />
+          Import
+        </Button>
+      </div> */}
+
+      <MasterCrudPage
+        title="Buyers"
+        service={buyersService}
+        columns={columns}
+        formFields={formFields}
+        search={search}
+        addButtonText="Add Buyer"
+      />
+
+      <p className="text-xs text-muted-foreground">
+        Buyer master management panel
+      </p>
     </div>
   );
 }

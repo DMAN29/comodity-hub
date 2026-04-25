@@ -9,12 +9,14 @@ import SellersPage from "./pages/masters/SellersPage";
 import BuyersPage from "./pages/masters/BuyersPage";
 import CommoditiesPage from "./pages/masters/CommoditiesPage";
 import BrokersPage from "./pages/masters/BrokersPage";
+import TeamPage from "./pages/masters/TeamPage";
 import OrdersPage from "./pages/OrdersPage";
 import LoadingPage from "./pages/LoadingPage";
 import PaymentsPage from "./pages/PaymentsPage";
 import CommissionPage from "./pages/CommissionPage";
 import ReportsPage from "./pages/ReportsPage";
 import NotFound from "./pages/NotFound";
+import DispatchPage from "./pages/DispatchPage";
 
 const queryClient = new QueryClient();
 
@@ -30,9 +32,12 @@ const App = () => (
             <Route path="/masters/sellers" element={<SellersPage />} />
             <Route path="/masters/buyers" element={<BuyersPage />} />
             <Route path="/masters/commodities" element={<CommoditiesPage />} />
-            <Route path="/masters/brokers" element={<BrokersPage />} />
+            {/* <Route path="/masters/brokers" element={<BrokersPage />} /> */}
+            <Route path="/masters/co-brokers" element={<BrokersPage />} />
+            <Route path="/masters/team" element={<TeamPage />} />
             <Route path="/orders" element={<OrdersPage />} />
-            <Route path="/loading" element={<LoadingPage />} />
+            {/* <Route path="/loading" element={<LoadingPage />} /> */}
+            <Route path="/loading" element={<DispatchPage />} />
             <Route path="/payments" element={<PaymentsPage />} />
             <Route path="/commission" element={<CommissionPage />} />
             <Route path="/reports" element={<ReportsPage />} />
